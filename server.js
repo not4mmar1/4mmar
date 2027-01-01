@@ -3,11 +3,14 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const PORT = process.env.PORT || 3000;
-const BASE = (process.env.BASE_URL || `http://localhost:${PORT}`).replace(/\/$/, '');
-const CID = process.env.DISCORD_CLIENT_ID || '';
-const CSEC = process.env.DISCORD_CLIENT_SECRET || '';
-const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
+let CFG = {};
+try { CFG = JSON.parse(fs.readFileSync(path.join(__dirname, 'env.json'), 'utf8')); } catch {}
+
+const PORT = process.env.SERVER_PORT || process.env.PORT || CFG.PORT || 3000;
+const BASE = (process.env.BASE_URL || CFG.BASE_URL || `http://localhost:${PORT}`).replace(/\/$/, '');
+const CID = process.env.DISCORD_CLIENT_ID || CFG.DISCORD_CLIENT_ID || '';
+const CSEC = process.env.DISCORD_CLIENT_SECRET || CFG.DISCORD_CLIENT_SECRET || '';
+const DATA_DIR = process.env.DATA_DIR || CFG.DATA_DIR || path.join(__dirname, 'data');
 const DB_PATH = path.join(DATA_DIR, 'db.json');
 const LUA_PATH = path.join(__dirname, 'lua', 'remote.lua');
 
